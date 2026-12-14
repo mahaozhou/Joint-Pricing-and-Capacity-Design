@@ -1,0 +1,810 @@
+{
+  "designs": [
+    {
+      "case": "base-new-steady-F1",
+      "parameters": {
+        "routing": [
+          "3/20",
+          "3/20",
+          "1/10",
+          "3/20",
+          "1/20",
+          "1/4"
+        ],
+        "demand": [
+          "572",
+          "30"
+        ],
+        "nu": [
+          "54",
+          "54"
+        ],
+        "c": [
+          "112",
+          "168"
+        ],
+        "K": 18,
+        "V": "150",
+        "T": "20",
+        "r": "10",
+        "price": [
+          [
+            "0",
+            "60"
+          ],
+          [
+            "60",
+            "60"
+          ]
+        ]
+      },
+      "metrics": {
+        "kv": 13,
+        "kf": 5,
+        "pv": 60.0,
+        "pf": 60.0,
+        "xv": 572.0,
+        "xf": 0.0,
+        "xE": 30.0,
+        "S": 572.0,
+        "X": 602.0,
+        "stable": true,
+        "side_E": "full",
+        "side_S": "full",
+        "entrance": "online",
+        "fraction_S": 1.0,
+        "fraction_E": 1.0,
+        "fraction_all": 1.0,
+        "online_share": 0.9501661129568106,
+        "balk_S": 0.0,
+        "balk_E": 0.0,
+        "revenue": 51040.28268551237,
+        "penalty": 0.0,
+        "objective": 51040.28268551237,
+        "medical_value": 90300.0,
+        "travel_total": 3212.0141342756187,
+        "rank": 0,
+        "same_visits": 130.60070671378094,
+        "cross_visits": 118.07067137809187,
+        "doctor_hours": 126.02538934694414,
+        "completion_flow": 602.0,
+        "utilization_peak": 0.9830066543847464,
+        "pv_cap": true,
+        "pf_cap": true,
+        "load_v": 690.070671378092,
+        "cap_v": 702.0,
+        "util_v": 0.9830066543847464,
+        "first_v": 572.0,
+        "followup_v": 118.07067137809202,
+        "load_f": 160.60070671378094,
+        "cap_f": 270.0,
+        "util_f": 0.5948174322732628,
+        "first_f": 30.0,
+        "followup_f": 130.60070671378094,
+        "time_total": 8011.527681844153,
+        "wait_v_min": 37.41202133900428,
+        "service_v_min": 8.88888888888889,
+        "sojourn_v_min": 46.30091022789317,
+        "delay_v": 0.9297922853392001,
+        "wait_f_min": 1.008196783529884,
+        "service_f_min": 8.88888888888889,
+        "sojourn_f_min": 9.897085672418772,
+        "delay_f": 0.22978336585751769,
+        "path_v_visits_v": 1.2014134275618376,
+        "path_v_visits_f": 0.21201413427561838,
+        "path_v_visits": 1.4134275618374559,
+        "path_v_wait_min": 45.16105675714929,
+        "path_v_service_min": 12.563800549666272,
+        "path_v_sojourn_min": 57.724857306815565,
+        "path_v_fee": 84.80565371024736,
+        "path_v_travel": 4.240282685512367,
+        "path_v_time_cost": 13.713937610837407,
+        "path_v_medical": 150.0,
+        "path_v_same_visits": 0.21201413427561838,
+        "path_v_cross_visits": 0.20141342756183744,
+        "path_v_doctor_hours": 0.20939667582777124,
+        "path_v_utility": 47.24012599340287,
+        "path_v_used": true,
+        "path_f_visits_v": 0.1413427561837456,
+        "path_f_visits_f": 1.2014134275618376,
+        "path_f_visits": 1.3427561837455833,
+        "path_f_wait_min": 6.499179363817428,
+        "path_f_service_min": 11.93561052218296,
+        "path_f_sojourn_min": 18.434789886000384,
+        "path_f_fee": 80.56537102473499,
+        "path_f_travel": 24.02826855123675,
+        "path_f_time_cost": 5.6886749958003655,
+        "path_f_medical": 150.0,
+        "path_f_same_visits": 0.20141342756183744,
+        "path_f_cross_visits": 0.1413427561837456,
+        "path_f_doctor_hours": 0.1989268420363827,
+        "path_f_utility": 39.717685428227895,
+        "path_f_used": false,
+        "path_E_visits_v": 0.09540636042402827,
+        "path_E_visits_f": 1.3109540636042403,
+        "path_E_visits": 1.4063604240282686,
+        "path_E_wait_min": 4.891044462341704,
+        "path_E_service_min": 12.500981546917942,
+        "path_E_sojourn_min": 17.392026009259645,
+        "path_E_fee": 84.38162544169612,
+        "path_E_travel": 26.219081272084807,
+        "path_E_time_cost": 5.571845614838532,
+        "path_E_medical": 150.0,
+        "path_E_same_visits": 0.31095406360424027,
+        "path_E_cross_visits": 0.09540636042402827,
+        "path_E_doctor_hours": 0.20834969244863236,
+        "path_E_utility": 33.82744767138055,
+        "path_E_used": true,
+        "rent": 28036.17549836786,
+        "fee_identity_error": 0.0,
+        "strategic_visits_v": 1.2014134275618376,
+        "strategic_visits_f": 0.21201413427561838,
+        "strategic_visits": 1.4134275618374559,
+        "strategic_wait_min": 45.16105675714929,
+        "strategic_service_min": 12.563800549666272,
+        "strategic_sojourn_min": 57.724857306815565,
+        "strategic_fee": 84.80565371024736,
+        "strategic_travel": 4.240282685512367,
+        "strategic_time_cost": 13.713937610837407,
+        "strategic_medical": 150.0,
+        "strategic_same_visits": 0.21201413427561838,
+        "strategic_cross_visits": 0.20141342756183744,
+        "strategic_doctor_hours": 0.20939667582777124,
+        "strategic_utility": 47.24012599340287,
+        "mandatory_visits_v": 0.09540636042402827,
+        "mandatory_visits_f": 1.3109540636042403,
+        "mandatory_visits": 1.4063604240282686,
+        "mandatory_wait_min": 4.891044462341704,
+        "mandatory_service_min": 12.50098154691794,
+        "mandatory_sojourn_min": 17.392026009259645,
+        "mandatory_fee": 84.38162544169612,
+        "mandatory_travel": 26.219081272084807,
+        "mandatory_time_cost": 5.571845614838532,
+        "mandatory_medical": 150.0,
+        "mandatory_same_visits": 0.3109540636042402,
+        "mandatory_cross_visits": 0.09540636042402827,
+        "mandatory_doctor_hours": 0.20834969244863236,
+        "mandatory_utility": 33.82744767138055,
+        "all_visits_v": 1.1462967963091228,
+        "all_visits_f": 0.26677858258103143,
+        "all_visits": 1.4130753788901542,
+        "all_wait_min": 43.154245513222,
+        "all_service_min": 12.560670034579145,
+        "all_sojourn_min": 55.71491554780115,
+        "all_fee": 84.78452273340926,
+        "all_travel": 5.335571651620628,
+        "all_time_cost": 13.308185518013543,
+        "all_medical": 150.0,
+        "all_same_visits": 0.2169446955378421,
+        "all_cross_visits": 0.19613068335231207,
+        "all_doctor_hours": 0.20934450057631912,
+        "all_utility": 46.571720096956575,
+        "vi_float": 0.0,
+        "residual": 0,
+        "vi_exact": "0",
+        "vi_enclosure": {
+          "load_v": [
+            "195290/283",
+            "195290/283"
+          ],
+          "load_f": [
+            "45450/283",
+            "45450/283"
+          ],
+          "x_E": [
+            "30",
+            "30"
+          ],
+          "x_v": [
+            "572",
+            "572"
+          ],
+          "x_f": [
+            "0",
+            "0"
+          ],
+          "strategic": [
+            "572",
+            "572"
+          ],
+          "total": [
+            "602",
+            "602"
+          ]
+        },
+        "all_optima_enclosure": {
+          "load_v": [
+            "0",
+            "195290/283"
+          ],
+          "load_f": [
+            "0",
+            "1186292157512175/4398046511104"
+          ],
+          "x_E": [
+            "0",
+            "30"
+          ],
+          "x_v": [
+            "0",
+            "572"
+          ],
+          "x_f": [
+            "0",
+            "0"
+          ],
+          "strategic": [
+            "572",
+            "572"
+          ],
+          "total": [
+            "572",
+            "602"
+          ]
+        },
+        "contending_allocations": [
+          [
+            13,
+            5
+          ],
+          [
+            14,
+            4
+          ],
+          [
+            15,
+            3
+          ]
+        ]
+      },
+      "warmup": 550,
+      "days": 1250
+    },
+    {
+      "case": "base-new-steady-F2",
+      "parameters": {
+        "routing": [
+          "3/20",
+          "3/20",
+          "1/10",
+          "3/20",
+          "1/20",
+          "1/4"
+        ],
+        "demand": [
+          "572",
+          "30"
+        ],
+        "nu": [
+          "54",
+          "54"
+        ],
+        "c": [
+          "112",
+          "168"
+        ],
+        "K": 18,
+        "V": "150",
+        "T": "20",
+        "r": "10",
+        "price": [
+          [
+            "0",
+            "60"
+          ],
+          [
+            "0",
+            "80"
+          ]
+        ]
+      },
+      "metrics": {
+        "kv": 2,
+        "kf": 16,
+        "pv": 60.0,
+        "pf": 79.99999634763871,
+        "xv": 19.9832209630075,
+        "xf": 552.0167790369925,
+        "xE": 30.0,
+        "S": 572.0,
+        "X": 602.0,
+        "stable": true,
+        "side_E": "full",
+        "side_S": "full",
+        "entrance": "mixed",
+        "fraction_S": 1.0,
+        "fraction_E": 1.0,
+        "fraction_all": 1.0,
+        "online_share": 0.033194719207653656,
+        "balk_S": 0.0,
+        "balk_E": 0.0,
+        "revenue": 62834.8872693881,
+        "penalty": 0.0,
+        "objective": 62834.8872693881,
+        "medical_value": 90300.0,
+        "travel_total": 14135.314355502327,
+        "rank": 1,
+        "same_visits": 124.74893873812374,
+        "cross_visits": 84.91065284936795,
+        "doctor_hours": 120.24586542036916,
+        "completion_flow": 602.0,
+        "utilization_peak": 0.9712395723368097,
+        "pv_cap": true,
+        "pf_cap": false,
+        "load_v": 104.89387381237545,
+        "cap_v": 108.0,
+        "util_v": 0.9712395723368097,
+        "first_v": 19.9832209630075,
+        "followup_v": 84.91065284936795,
+        "load_f": 706.7657177751164,
+        "cap_f": 864.0,
+        "util_f": 0.8180158770545328,
+        "first_f": 582.0167790369925,
+        "followup_f": 124.74893873812391,
+        "time_total": 6298.882504840802,
+        "wait_v_min": 147.89907814256009,
+        "service_v_min": 8.88888888888889,
+        "sojourn_v_min": 156.787967031449,
+        "delay_v": 0.9570691661336169,
+        "wait_f_min": 1.0617102423618485,
+        "service_f_min": 8.88888888888889,
+        "sojourn_f_min": 9.950599131250737,
+        "delay_f": 0.34778593310119266,
+        "path_v_visits_v": 1.2014134275618376,
+        "path_v_visits_f": 0.21201413427561838,
+        "path_v_visits": 1.4134275618374559,
+        "path_v_wait_min": 177.91303598237508,
+        "path_v_service_min": 12.563800549666272,
+        "path_v_sojourn_min": 190.47683653204135,
+        "path_v_fee": 89.0459356214075,
+        "path_v_travel": 4.240282685512367,
+        "path_v_time_cost": 44.6907230845155,
+        "path_v_medical": 150.0,
+        "path_v_same_visits": 0.21201413427561838,
+        "path_v_cross_visits": 0.20141342756183744,
+        "path_v_doctor_hours": 0.20939667582777124,
+        "path_v_utility": 12.02305860856464,
+        "path_v_used": true,
+        "path_f_visits_v": 0.1413427561837456,
+        "path_f_visits_f": 1.2014134275618376,
+        "path_f_visits": 1.3427561837455833,
+        "path_f_wait_min": 22.180016283058062,
+        "path_f_service_min": 11.93561052218296,
+        "path_f_sojourn_min": 34.11562680524102,
+        "path_f_fee": 104.59363518797585,
+        "path_f_travel": 24.02826855123675,
+        "path_f_time_cost": 9.355037652222716,
+        "path_f_medical": 150.0,
+        "path_f_same_visits": 0.20141342756183744,
+        "path_f_cross_visits": 0.1413427561837456,
+        "path_f_doctor_hours": 0.1989268420363827,
+        "path_f_utility": 12.023058608564686,
+        "path_f_used": true,
+        "path_E_visits_v": 0.09540636042402827,
+        "path_E_visits_f": 1.3109540636042403,
+        "path_E_visits": 1.4063604240282686,
+        "path_E_wait_min": 15.502366112245118,
+        "path_E_service_min": 12.500981546917942,
+        "path_E_sojourn_min": 28.003347659163058,
+        "path_E_fee": 110.60070192570305,
+        "path_E_travel": 26.219081272084807,
+        "path_E_time_cost": 8.05600526321921,
+        "path_E_medical": 150.0,
+        "path_E_same_visits": 0.31095406360424027,
+        "path_E_cross_visits": 0.09540636042402827,
+        "path_E_doctor_hours": 0.20834969244863236,
+        "path_E_utility": 5.124211538992933,
+        "path_E_used": true,
+        "rent": 7030.915870268787,
+        "fee_identity_error": 1.4551915228366852e-11,
+        "strategic_visits_v": 0.17837706818121435,
+        "strategic_visits_f": 1.1668480696975334,
+        "strategic_visits": 1.3452251378787479,
+        "strategic_wait_min": 27.620658492652208,
+        "strategic_service_min": 11.957556781144424,
+        "strategic_sojourn_min": 39.57821527379663,
+        "strategic_fee": 104.05046540492482,
+        "strategic_travel": 23.336961393950666,
+        "strategic_time_cost": 10.589514592559834,
+        "strategic_medical": 150.0,
+        "strategic_same_visits": 0.20178377068181214,
+        "strategic_cross_visits": 0.14344136719693548,
+        "strategic_doctor_hours": 0.19929261301907375,
+        "strategic_utility": 12.023058608564686,
+        "mandatory_visits_v": 0.09540636042402827,
+        "mandatory_visits_f": 1.3109540636042403,
+        "mandatory_visits": 1.4063604240282686,
+        "mandatory_wait_min": 15.502366112245118,
+        "mandatory_service_min": 12.50098154691794,
+        "mandatory_sojourn_min": 28.003347659163058,
+        "mandatory_fee": 110.60070192570305,
+        "mandatory_travel": 26.219081272084807,
+        "mandatory_time_cost": 8.05600526321921,
+        "mandatory_medical": 150.0,
+        "mandatory_same_visits": 0.3109540636042402,
+        "mandatory_cross_visits": 0.09540636042402827,
+        "mandatory_doctor_hours": 0.20834969244863236,
+        "mandatory_utility": 5.124211538992933,
+        "all_visits_v": 0.17424231530294926,
+        "all_visits_f": 1.174029431520127,
+        "all_visits": 1.348271746823076,
+        "all_wait_min": 27.01675687901066,
+        "all_service_min": 11.984637749538452,
+        "all_sojourn_min": 39.00139462854911,
+        "all_fee": 104.37688915180745,
+        "all_travel": 23.480588630402533,
+        "all_time_cost": 10.463259974818605,
+        "all_medical": 150.0,
+        "all_same_visits": 0.2072241507277803,
+        "all_cross_visits": 0.1410475960952956,
+        "all_doctor_hours": 0.19974396249230758,
+        "all_utility": 11.679262242971408,
+        "vi_float": 1.1359145993883147e-12,
+        "residual": 5.684341886080802e-14,
+        "vi_exact": "0",
+        "vi_enclosure": {
+          "load_v": [
+            "118739865155609/1132000000000",
+            "118739865155609/1132000000000"
+          ],
+          "load_f": [
+            "2000146981303579/2830000000000",
+            "2000146981303579/2830000000000"
+          ],
+          "x_E": [
+            "30",
+            "30"
+          ],
+          "x_v": [
+            "7993288385203/400000000000",
+            "7993288385203/400000000000"
+          ],
+          "x_f": [
+            "220806711614797/400000000000",
+            "220806711614797/400000000000"
+          ],
+          "strategic": [
+            "572",
+            "572"
+          ],
+          "total": [
+            "602",
+            "602"
+          ]
+        },
+        "all_optima_enclosure": {
+          "load_v": [
+            "15116757045325935237/144115188075855872",
+            "7558497191567284623/72057594037927936"
+          ],
+          "load_f": [
+            "819253045/1159168",
+            "3277114985/4636672"
+          ],
+          "x_E": [
+            "30",
+            "30"
+          ],
+          "x_v": [
+            "16298639586763541604727/815691964509344235520",
+            "8150794991823588004453/407845982254672117760"
+          ],
+          "x_f": [
+            "225135602216558520663233/407845982254672117760",
+            "450286778732750089188587/815691964509344235520"
+          ],
+          "strategic": [
+            "572",
+            "572"
+          ],
+          "total": [
+            "602",
+            "602"
+          ]
+        },
+        "contending_allocations": [
+          [
+            2,
+            16
+          ]
+        ]
+      },
+      "warmup": 70,
+      "days": 450
+    },
+    {
+      "case": "base-new-surge-F2",
+      "parameters": {
+        "routing": [
+          "3/20",
+          "3/20",
+          "1/10",
+          "3/20",
+          "1/20",
+          "1/4"
+        ],
+        "demand": [
+          "878",
+          "30"
+        ],
+        "nu": [
+          "54",
+          "54"
+        ],
+        "c": [
+          "112",
+          "168"
+        ],
+        "K": 18,
+        "V": "150",
+        "T": "20",
+        "r": "10",
+        "price": [
+          [
+            "0",
+            "60"
+          ],
+          [
+            "0",
+            "80"
+          ]
+        ]
+      },
+      "metrics": {
+        "kv": 2,
+        "kf": 16,
+        "pv": 60.0,
+        "pf": 79.999999999999,
+        "xv": 4.8935697357516,
+        "xf": 704.6880524787804,
+        "xE": 0.0,
+        "S": 709.581622214532,
+        "X": 709.581622214532,
+        "stable": true,
+        "side_E": "zero",
+        "side_S": "partial",
+        "entrance": "mixed",
+        "fraction_S": 0.8081795241623371,
+        "fraction_E": 0.0,
+        "fraction_all": 0.7814775575049911,
+        "online_share": 0.006896415553265412,
+        "balk_S": 168.418377785468,
+        "balk_E": 30.0,
+        "revenue": 74141.64067389611,
+        "penalty": 1984.18377785468,
+        "objective": 72157.45689604143,
+        "medical_value": 106437.2433321798,
+        "travel_total": 16953.183888829004,
+        "rank": 2,
+        "same_visits": 142.97114196266986,
+        "cross_visits": 100.58818224059738,
+        "doctor_hours": 141.20606613597027,
+        "completion_flow": 709.581622214532,
+        "utilization_peak": 0.9810870306035304,
+        "pv_cap": true,
+        "pf_cap": true,
+        "load_v": 105.48175197634897,
+        "cap_v": 108.0,
+        "util_v": 0.9766828886698979,
+        "first_v": 4.8935697357516,
+        "followup_v": 100.58818224059738,
+        "load_f": 847.6591944414503,
+        "cap_f": 864.0,
+        "util_f": 0.9810870306035304,
+        "first_f": 704.6880524787804,
+        "followup_f": 142.9711419626699,
+        "time_total": 15342.418769454638,
+        "wait_v_min": 183.96825396825423,
+        "service_v_min": 8.88888888888889,
+        "sojourn_v_min": 192.85714285714312,
+        "delay_v": 0.9651618582710129,
+        "wait_f_min": 26.825396825399515,
+        "service_f_min": 8.88888888888889,
+        "sojourn_f_min": 35.71428571428841,
+        "delay_f": 0.9132262365724808,
+        "path_v_visits_v": 1.2014134275618376,
+        "path_v_visits_f": 0.21201413427561838,
+        "path_v_visits": 1.4134275618374559,
+        "path_v_wait_min": 226.70929384710394,
+        "path_v_service_min": 12.563800549666272,
+        "path_v_sojourn_min": 239.27309439677023,
+        "path_v_fee": 89.04593639575951,
+        "path_v_travel": 4.240282685512367,
+        "path_v_time_cost": 56.71378091872819,
+        "path_v_medical": 150.0,
+        "path_v_same_visits": 0.21201413427561838,
+        "path_v_cross_visits": 0.20141342756183744,
+        "path_v_doctor_hours": 0.20939667582777124,
+        "path_v_utility": -7.105427357601002e-14,
+        "path_v_used": true,
+        "path_f_visits_v": 0.1413427561837456,
+        "path_f_visits_f": 1.2014134275618376,
+        "path_f_visits": 1.3427561837455833,
+        "path_f_wait_min": 58.23097201189401,
+        "path_f_service_min": 11.93561052218296,
+        "path_f_sojourn_min": 70.16658253407698,
+        "path_f_fee": 104.59363957597054,
+        "path_f_travel": 24.02826855123675,
+        "path_f_time_cost": 21.37809187279266,
+        "path_f_medical": 150.0,
+        "path_f_same_visits": 0.20141342756183744,
+        "path_f_cross_visits": 0.1413427561837456,
+        "path_f_doctor_hours": 0.1989268420363827,
+        "path_f_utility": 4.973799150320701e-14,
+        "path_f_used": true,
+        "path_E_visits_v": 0.09540636042402827,
+        "path_E_visits_f": 1.3109540636042403,
+        "path_E_visits": 1.4063604240282686,
+        "path_E_wait_min": 52.71860452072821,
+        "path_E_service_min": 12.500981546917942,
+        "path_E_sojourn_min": 65.21958606764616,
+        "path_E_fee": 110.60070671377962,
+        "path_E_travel": 26.219081272084807,
+        "path_E_time_cost": 20.680212014135517,
+        "path_E_medical": 150.0,
+        "path_E_same_visits": 0.31095406360424027,
+        "path_E_cross_visits": 0.09540636042402827,
+        "path_E_doctor_hours": 0.20834969244863236,
+        "path_E_utility": -7.49999999999994,
+        "path_E_used": false,
+        "rent": 3.47020593238337e-11,
+        "fee_identity_error": -1.4551915228366852e-11,
+        "strategic_visits_v": 0.14865344404939795,
+        "strategic_visits_f": 1.1945901188872285,
+        "strategic_visits": 1.3432435629366266,
+        "strategic_wait_min": 59.392868530986405,
+        "strategic_service_min": 11.939942781658901,
+        "strategic_sojourn_min": 71.33281131264532,
+        "strategic_fee": 104.48641615394098,
+        "strategic_travel": 23.89180237774457,
+        "strategic_time_cost": 21.6217814683144,
+        "strategic_medical": 149.99999999999997,
+        "strategic_same_visits": 0.20148653444049394,
+        "strategic_cross_visits": 0.14175702849613256,
+        "strategic_doctor_hours": 0.1989990463609817,
+        "strategic_utility": 4.8904957847600544e-14,
+        "mandatory_visits_v": null,
+        "mandatory_visits_f": null,
+        "mandatory_visits": null,
+        "mandatory_wait_min": null,
+        "mandatory_service_min": null,
+        "mandatory_sojourn_min": null,
+        "mandatory_fee": null,
+        "mandatory_travel": null,
+        "mandatory_time_cost": null,
+        "mandatory_medical": null,
+        "mandatory_same_visits": null,
+        "mandatory_cross_visits": null,
+        "mandatory_doctor_hours": null,
+        "mandatory_utility": null,
+        "all_visits_v": 0.14865344404939795,
+        "all_visits_f": 1.1945901188872285,
+        "all_visits": 1.3432435629366266,
+        "all_wait_min": 59.392868530986405,
+        "all_service_min": 11.939942781658901,
+        "all_sojourn_min": 71.33281131264532,
+        "all_fee": 104.48641615394098,
+        "all_travel": 23.89180237774457,
+        "all_time_cost": 21.6217814683144,
+        "all_medical": 149.99999999999997,
+        "all_same_visits": 0.20148653444049394,
+        "all_cross_visits": 0.14175702849613256,
+        "all_doctor_hours": 0.1989990463609817,
+        "all_utility": 4.8904957847600544e-14,
+        "vi_float": 1.0129810860744965e-11,
+        "residual": 1.1368683772161603e-13,
+        "vi_exact": "9601973229041535708419167025042239098101825771625838695907006128617379271432768786517186339768680598793010466839526601448112600364090074413291823904349477877010915304674468618480161173895221420272757161000414580726330430021376049885502645609707486985950400358044202513941/1284586262316634919891839199330093354171552498757259010840930483531300552233112375206308750349014624381704522578660163279601532776988889210125921213090700003497038663022232888427584263963051408006554856804988795820993897715226838978469287900827183701729877279300781250000000000000000",
+        "vi_enclosure": {
+          "load_v": [
+            "3282189062453457739295444613/31116179066060800000000000",
+            "14096894856424643570539515714103987101/133642971465210959547596800000000000"
+          ],
+          "load_f": [
+            "10303091864788807992362901/12154757447680000000000",
+            "8850288593446289785778593791121188189/10440857145719606214656000000000000"
+          ],
+          "x_E": [
+            "0",
+            "0"
+          ],
+          "x_v": [
+            "510930531668965788856737763896171171/104408571457196062146560000000000000",
+            "13079826411626829216178730039297017197/2672859429304219190951936000000000000"
+          ],
+          "x_f": [
+            "1883532097685259016893822268211689528617/2672859429304219190951936000000000000",
+            "147150946397369777331894212723759954733/208817142914392124293120000000000000"
+          ],
+          "strategic": [
+            "220794687241119317628435811491/311161790660608000000000000",
+            "948305968965816324428521613946361975851/1336429714652109595475968000000000000"
+          ],
+          "total": [
+            "220794687241119317628435811491/311161790660608000000000000",
+            "948305968965816324428521613946361975851/1336429714652109595475968000000000000"
+          ]
+        },
+        "all_optima_enclosure": {
+          "load_v": [
+            "950063247961938027/9007199254740992",
+            "1900363833732510063/18014398509481984"
+          ],
+          "load_f": [
+            "954338333445232587/1125899906842624",
+            "1908795380453525907/2251799813685248"
+          ],
+          "x_E": [
+            "0",
+            "0"
+          ],
+          "x_v": [
+            "880712171724739203/180143985094819840",
+            "1767358503205228287/360287970189639680"
+          ],
+          "x_f": [
+            "50775787039181146695/72057594037927936",
+            "25389579225390789519/36028797018963968"
+          ],
+          "strategic": [
+            "63910742742447521409/90071992547409920",
+            "127830269663339124861/180143985094819840"
+          ],
+          "total": [
+            "63910742742447521409/90071992547409920",
+            "127830269663339124861/180143985094819840"
+          ]
+        },
+        "contending_allocations": [
+          [
+            2,
+            16
+          ]
+        ]
+      },
+      "warmup": 550,
+      "days": 1250
+    }
+  ],
+  "ties": [
+    {
+      "case": "new_steady_cap_rank0",
+      "regime": "F1",
+      "kv": "13",
+      "kf": "5",
+      "reason": "implementable",
+      "rank": "0",
+      "stable": "True",
+      "opt": "True",
+      "time": "8011.527681844075",
+      "rent": "28036.17549836794",
+      "value": "51040.282685512364",
+      "revenue": "51040.282685512364",
+      "pv": "60.0",
+      "pf": "60.0",
+      "compensation_v": "0.0",
+      "compensation_f": "0.0",
+      "generalized_v": "70.80354571984162",
+      "generalized_f": "83.46397998534657"
+    },
+    {
+      "case": "new_steady_cap_rank0",
+      "regime": "F1",
+      "kv": "14",
+      "kf": "4",
+      "reason": "implementable",
+      "rank": "0",
+      "stable": "True",
+      "opt": "True",
+      "time": "2944.9464008048944",
+      "rent": "33102.75677940712",
+      "value": "51040.282685512364",
+      "revenue": "51040.282685512364",
+      "pv": "60.0",
+      "pf": "60.0",
+      "compensation_v": "7.6118965602273745",
+      "compensation_f": "-1.1591810057803276",
+      "generalized_v": "63.19164915961425",
+      "generalized_f": "84.6231609911269"
+    }
+  ]
+}

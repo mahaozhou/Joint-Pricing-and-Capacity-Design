@@ -1,115 +1,51 @@
-"""Rebuild exhibits, repeat both simulations, or repeat the complete computational workflow."""
-from argparse import ArgumentParser
+"""Isolate each run from the archived inputs. Run from the archive root."""
+import argparse, os, shutil, subprocess, sys, time, json, platform
 from pathlib import Path
-import os
-import shutil
-import subprocess
-import sys
-
-ROOT = Path(__file__).resolve().parents[1]
-CODE = ROOT / "code"
-COMPUTE_FILES = (
-    "model.py", "kernel.cpp", "experiments.py", "analyze.py", "audit_numeric.py",
-    "verify_selected.py", "des.py", "simulate.cpp",
-)
-
-
-def python_script(script, *options):
-    subprocess.run([sys.executable, "-u", str(script), *map(str, options)], check=True)
-
-
-def run_optimization(code, results, workers, use_ledger):
-    if use_ledger and not (results / "raw_searches.jsonl").is_file():
-        shutil.copyfile(ROOT / "results" / "raw_searches.jsonl", results / "raw_searches.jsonl")
-    python_script(code / "experiments.py", "--workers", workers, "--budget", 9500,
-                  "--retry", 45000, "--tight-scenarios")
-    python_script(code / "experiments.py", "--no-build", "--workers", workers,
-                  "--budget", 9500, "--retry", 500000, "--tight-scenarios")
-    python_script(code / "analyze.py")
-    python_script(code / "audit_numeric.py")
-
-
-def run_simulations(code, results, output, workers):
-    python_script(code / "des.py", "--workers", workers)
-    python_script(code / "des.py", "--workers", workers,
-                  "--warmup", 100, "--measurement", 1000, "--high-load-only")
-
-    state = results / "state_observing"
-    state.mkdir(exist_ok=True)
-    shutil.copyfile(results / "exact_design_tie_set.csv", state / "source_exact_design_tie_set.csv")
-    shutil.copyfile(ROOT / "results" / "state_observing" / "design.json", state / "design.json")
-    binary = output / ("simulate_state_observing.exe" if os.name == "nt" else "simulate_state_observing")
-    compiler = os.environ.get("CXX", "g++")
-    platform_flags = ["-static"] if os.name == "nt" else []
-    subprocess.run(
-        [compiler, "-std=c++17", "-O3", "-fopenmp", *platform_flags,
-         str(CODE / "simulate_state_observing.cpp"), "-o", str(binary)],
-        check=True,
-    )
-    policies = state / "source_exact_design_tie_set.csv"
-    env = {**os.environ, "OMP_NUM_THREADS": str(workers)}
-    for name, target, horizons in (
-        ("run", "replications.csv", ["50", "500"]),
-        ("extended", "extended_k3.csv", ["100", "1000", "3"]),
-    ):
-        with (state / f"{name}.log").open("w", encoding="utf-8") as log:
-            subprocess.run(
-                [str(binary), str(policies), str(state / target), "100", *horizons],
-                stdout=log, stderr=subprocess.STDOUT, env=env, check=True,
-            )
-
-
-def regenerate_exhibits(results, output):
-    python_script(CODE / "analyze_state_observing.py", "--data-dir", results / "state_observing")
-    python_script(CODE / "build_exhibits.py", "--results-dir", results, "--output-dir", output / "exhibits")
-    images = output / "figures"
-    python_script(CODE / "build_section6_figures.py", "--data-dir",
-                  output / "exhibits" / "plot_data", "--output-dir", images)
-    python_script(CODE / "build_supplement_figures.py", "--results-dir", results, "--output-dir", images)
-    if pdflatex := shutil.which("pdflatex"):
-        diagram = ROOT / "figure_sources" / "fig1_pathways.tex"
-        subprocess.run(
-            [pdflatex, "-interaction=batchmode", "-halt-on-error",
-             f"-output-directory={images}", str(diagram)],
-            check=True,
-        )
-    else:
-        shutil.copyfile(ROOT / "figures" / "fig1_pathways.pdf", images / "fig1_pathways.pdf")
-
-
+ROOT=Path(__file__).resolve().parents[1]
 def main():
-    parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("exhibits", "simulations", "all"), default="exhibits")
-    parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "reproduced")
-    parser.add_argument("--reuse-ledger", action="store_true", help="start the all mode from the saved search ledger")
-    args = parser.parse_args()
-    if args.workers < 1 or (args.reuse_ledger and args.mode != "all"):
-        parser.error("Use a positive worker count and use --reuse-ledger only with --mode all.")
-    output = args.output_dir.resolve()
-    protected = (ROOT / "code", ROOT / "results", ROOT / "exhibits", ROOT / "figures")
-    if output == ROOT or any(output.is_relative_to(path) for path in protected):
-        parser.error("Select an output directory separate from the released files.")
-    output.mkdir(parents=True, exist_ok=True)
-    results = output / "results"
-    if args.mode in ("exhibits", "simulations"):
-        shutil.copytree(ROOT / "results", results, dirs_exist_ok=True)
+    if not __debug__:raise SystemExit('Run without -O so certificate checks are active.')
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--mode',choices=['exhibits','verify','smoke','simulations','solve','resume'],default='exhibits')
+    p.add_argument('--workers',type=int,default=4)
+    p.add_argument('--output-dir',type=Path)
+    a=p.parse_args()
+    if a.workers<1:p.error('workers must be positive')
+    target=(a.output_dir or ROOT/('rebuilt-'+('solve' if a.mode=='resume' else a.mode))).resolve()
+    if target==ROOT or any(target.is_relative_to(ROOT/n) for n in ('code','results','figures','exhibits')):p.error('Use a separate output directory.')
+    work=target/'work'
+    if a.mode=='resume':
+        if not (work/'pipeline.py').exists() or not (target/'solve.flag').exists():p.error('Resume a solve output only.')
     else:
-        results.mkdir(exist_ok=True)
-
-    if args.mode != "exhibits":
-        work_code = output / "code"
-        work_code.mkdir(exist_ok=True)
-        for name in COMPUTE_FILES:
-            shutil.copyfile(CODE / name, work_code / name)
-        os.environ["OPENBLAS_NUM_THREADS"] = "1"
-        if args.mode == "all":
-            run_optimization(work_code, results, args.workers, args.reuse_ledger)
-        run_simulations(work_code, results, output, args.workers)
-
-    regenerate_exhibits(results, output)
-    print(f"Outputs written to {output}")
-
-
-if __name__ == "__main__":
-    main()
+        if target.exists() and any(target.iterdir()):p.error('Choose an empty output folder, or use --mode resume for an interrupted solve.')
+        target.mkdir(parents=True,exist_ok=True)
+        shutil.copytree(ROOT/'code',work,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
+        shutil.copytree(ROOT/'results',work,dirs_exist_ok=True,ignore=shutil.ignore_patterns('*.log','current_replay.txt','*.status.json','data','certificates' if a.mode=='solve' else 'unused'))
+        (work/'data').mkdir(exist_ok=True)
+        if a.mode=='solve':(target/'solve.flag').write_text('Frozen design, solved from model parameters without initial search trees.\n')
+    env=dict(os.environ,WORKERS=str(a.workers),OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1',PYTHONOPTIMIZE='0',MPLBACKEND='Agg')
+    timings={}
+    def run(*args):
+        t=time.monotonic()
+        cmd=[sys.executable,'-B','-u',*args]
+        print('Running',' '.join(args),flush=True)
+        with (target/'execution.log').open('a',encoding='utf-8') as f:
+            f.write(' '.join(args)+'\n');f.flush()
+            subprocess.run(cmd,cwd=work,check=True,env=env,stdout=f,stderr=subprocess.STDOUT)
+        timings[' '.join(args)]=round(time.monotonic()-t,3)
+    start=time.monotonic()
+    if a.mode=='smoke':run('smoke.py')
+    if a.mode=='simulations':
+        for part in ('des','des_extension_3','partial'):
+            cache=work/'sim'/'inputs'/part/'replications'
+            if cache.exists():shutil.rmtree(cache)
+        run('run_sim.py','all')
+        run('queue/run.py','queue/results','100',str(a.workers))
+    if a.mode!='smoke':
+        run('pipeline.py',*({'verify':['verify'],'solve':['solve'],'resume':['solve']}.get(a.mode,[])))
+        run('verify_selected.py')
+        run('build_exhibits.py')
+        (target/'figs').rename(target/'figures') if not (target/'figures').exists() else shutil.copytree(target/'figs',target/'figures',dirs_exist_ok=True)
+    info=dict(mode=a.mode,workers=a.workers,python=platform.python_version(),system=platform.system(),seconds=round(time.monotonic()-start,3),steps=timings)
+    (target/'run.json').write_text(json.dumps(info,indent=2)+'\n',encoding='utf-8')
+    print(info)
+if __name__=='__main__':main()

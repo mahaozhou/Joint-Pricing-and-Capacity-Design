@@ -1,27 +1,203 @@
 {
-  "manuscript_sha256": {
-    "Main_Manuscript.tex": "dddfc69814a2edbad986307ce3338e6b4970a22a6373a8199f70082406ccbc80",
-    "Supplement.tex": "3974c30c7a9f6003876cdd0386ad181f3ed8b3931e9307ea0cdb0c927d621ab1"
-  },
-  "verification_environment": {
-    "os": "Windows 11",
-    "cpu": "Intel Core i5-12450H",
-    "ram_gib_approx": 32,
+  "environment": {
+    "system": "Windows 11",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "ram_gb": 32,
     "python": "3.11.4",
-    "cxx": "MinGW-w64 GCC 14.2.0",
-    "workers": 4
+    "numpy": "1.25.1",
+    "scipy": "1.11.1",
+    "pandas": "2.2.3",
+    "matplotlib": "3.7.2",
+    "cpp_compiler": "Visual Studio 2022 Community MSVC 14.36.32532 (cl.exe)"
   },
-  "numerical_tables_matching_manuscript": 16,
-  "figure_count": 8,
-  "fresh_searches": 3732,
-  "retained_design_rows": 4257,
-  "maximum_certified_objective_gap": 0.0999999918349203,
-  "runtime_seconds": {
-    "exhibit_rebuild": 13.0,
-    "fresh_optimization_and_analysis": 141.6,
-    "archived_ledger_analysis_and_independent_audit": 16.7,
-    "prescribed_flow_DES": 45.9,
-    "state_observing_DES_events": 79.196,
-    "complete_run_with_archived_ledger": 168.3
+  "rebuild": {
+    "mode": "exhibits",
+    "workers": 4,
+    "python": "3.11.4",
+    "system": "Windows",
+    "seconds": 36.625,
+    "steps": {
+      "pipeline.py": 32.468,
+      "verify_selected.py": 0.063,
+      "build_exhibits.py": 4.047
+    }
+  },
+  "smoke": {
+    "mode": "smoke",
+    "workers": 4,
+    "python": "3.11.4",
+    "system": "Windows",
+    "seconds": 22.516,
+    "steps": {
+      "smoke.py": 22.469
+    }
+  },
+  "certificate_replay": {
+    "mode": "verify",
+    "workers": 4,
+    "python": "3.11.4",
+    "system": "Windows",
+    "primary": 1399,
+    "diagnostic": 30,
+    "seconds_total": 665.688,
+    "steps": {
+      "pipeline.py verify": 661.5,
+      "verify_selected.py": 0.11,
+      "build_exhibits.py": 4.0
+    },
+    "scope": "Full rational replay of all 1,399 primary and 30 diagnostic archived certificates plus exhibit and figure rebuild."
+  },
+  "independent_simulation_rerun": {
+    "mode": "simulations",
+    "workers": 4,
+    "python": "3.11.4",
+    "system": "Windows",
+    "cpp_compiler": "Visual Studio 2022 Community MSVC 14.36.32532 (cl.exe)",
+    "seconds_total": 118.281,
+    "steps": {
+      "run_sim.py all": 36.031,
+      "queue/run.py queue/results 100 4": 37.203,
+      "pipeline.py": 38.219,
+      "verify_selected.py": 0.125,
+      "build_exhibits.py": 6.578
+    },
+    "prescribed_flow_replications": 360,
+    "paired_replications": 400,
+    "archived_outputs_overwritten": false,
+    "comparison": {
+      "cumulative_time_ci_hits": "54/54",
+      "utility_ci_hits": "48/48",
+      "overall_des_ci_hits": "309/327",
+      "max_mean_diff_vs_archive": 0.0
+    }
+  },
+  "independent_optimization_rerun_from_zero": {
+    "mode": "solve",
+    "single_pass": true,
+    "workers": 4,
+    "python": "3.11.4",
+    "system": "Windows",
+    "initial_search_trees_used": 0,
+    "per_case_time_limit_seconds": null,
+    "max_nodes_per_case": 300000,
+    "seconds_total": 4088.344,
+    "steps": {
+      "pipeline.py solve": 4081.578,
+      "verify_selected.py": 0.11,
+      "build_exhibits.py": 6.578
+    },
+    "cumulative_worker_solve_seconds": 11268.2,
+    "cumulative_worker_replay_seconds": 2040.0,
+    "primary_certified": 1399,
+    "diagnostic_certified": 30,
+    "gap_violations": 0,
+    "disjoint_bound_intervals_vs_archive": 0,
+    "max_lower_bound_diff_vs_archive": 0.028945,
+    "figure_D1_staffing_match": "126/126",
+    "figure_D3_classification_match": "484/484",
+    "archived_outputs_overwritten": false
+  },
+  "figure_comparison": {
+    "figures": 6,
+    "font": "Times New Roman",
+    "source_date_epoch": 1797120000,
+    "check": "Byte comparison of all six individual figure scripts and the batch script under the same software and PDF timestamp.",
+    "all_equal": true
+  },
+  "fresh_optimization_from_zero": true,
+  "full_resimulation": true,
+  "d1_fixed_policy_evaluation": {
+    "script": "code/oneway_eval.py",
+    "output": "results/data/oneway_eval.csv",
+    "counted_in_1429_optimization_cases": false,
+    "source_oneway_case": "O-F2-F",
+    "source_oneway_X": 602.0,
+    "source_oneway_objective": 56649.87658601,
+    "source_fixed_flow_load_v_in_full_network": 128.331625,
+    "reported_full_opt_objective": 62834.88726939,
+    "policies": [
+      {
+        "policy_id": "oneway-F2-k1-17-full",
+        "source": "evaluated_fixed_policy",
+        "k": [
+          1,
+          17
+        ],
+        "price": [
+          60.0,
+          80.0
+        ],
+        "x": [
+          0.0,
+          375.69996621,
+          0.0
+        ],
+        "S": 375.69996621,
+        "X": 375.69996621,
+        "loads": [
+          53.10246872,
+          451.37098414
+        ],
+        "utilization": [
+          0.98337905,
+          0.49168953
+        ],
+        "utilities": [
+          -93.86675005,
+          0.0,
+          -2.8066625
+        ],
+        "revenue": 39295.82685441,
+        "penalty": 2263.00033791,
+        "objective": 37032.82651651,
+        "stable": true,
+        "vi_gap": 3.080042274679265e-37,
+        "obj_lower": 37032.8265164987,
+        "obj_upper": 37032.8265165142,
+        "obj_gap": 1.5441346637706823e-08,
+        "loss_vs_reported_opt_pct": 41.063272
+      },
+      {
+        "policy_id": "oneway-F2-k2-16-full",
+        "source": "reused_carry:ref-steady-F2-two-2-keep",
+        "k": [
+          2,
+          16
+        ],
+        "price": [
+          60.0,
+          80.0
+        ],
+        "x": [
+          19.98322124,
+          552.01677876,
+          30.0
+        ],
+        "S": 572.0,
+        "X": 602.0,
+        "loads": [
+          104.89387411,
+          706.7657175
+        ],
+        "utilization": [
+          0.97123958,
+          0.81801588
+        ],
+        "utilities": [
+          12.02305374,
+          12.02305374,
+          5.12420643
+        ],
+        "revenue": 62834.88984645,
+        "penalty": 0.0,
+        "objective": 62834.88984645,
+        "stable": true,
+        "vi_gap": 4.396335424675157e-13,
+        "obj_lower": 62834.8890464815,
+        "obj_upper": 62834.8905775874,
+        "obj_gap": 0.001531105939634,
+        "loss_vs_reported_opt_pct": -4e-06
+      }
+    ]
   }
 }

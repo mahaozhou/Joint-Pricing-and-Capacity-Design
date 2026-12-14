@@ -1,228 +1,81 @@
-"""Build the current manuscript's tables and plotting inputs from experiment outputs."""
-
-from argparse import ArgumentParser
-import json
+"""Create per-exhibit CSVs from the recomputed outputs in a private work directory."""
+import pandas as pd, json, gzip, csv
 from pathlib import Path
-
-import numpy as np
-import pandas as pd
-
-from des import summarize
-
-
-def loss_summary(rows, keys, estimate="loss_candidate", threshold=0.0):
-    return (
-        rows.assign(certified=rows["loss_lower"] > threshold)
-        .groupby(keys, sort=True)
-        .agg(
-            cases=(estimate, "size"),
-            positive=("certified", "sum"),
-            median_loss=(estimate, "median"),
-            max_loss=(estimate, "max"),
-            q1=(estimate, lambda values: values.quantile(0.25)),
-            q3=(estimate, lambda values: values.quantile(0.75)),
-        )
-        .reset_index()
-    )
-
-
-def matched_effect(before, after, keys):
-    paired = before.merge(after, on=keys, suffixes=("_before", "_after"), validate="one_to_one")
-    return {
-        "cases": len(paired),
-        "certified_objective_improvements": int(
-            (paired.lower_bound_after > paired.upper_bound_before).sum()
-        ),
-        "median_delta_J": (paired.J_after - paired.J_before).median(),
-        "allocation_changes": int((paired.k_v_before != paired.k_v_after).sum()),
-        "entry_changes": int((paired.entry_before != paired.entry_after).sum()),
-        "median_delta_access_pp": 100 * (paired.access_after - paired.access_before).median(),
-        "median_delta_D_E_min": (paired.mandatory_minutes_after - paired.mandatory_minutes_before).median(),
-    }
-
-
-def sensitivity(experiments, levels):
-    frame = experiments[experiments.experiment == "single_factor"]
-    rows = []
-    for factor, reference in levels.items():
-        cases = frame[frame.varied == factor]
-        baseline = cases[cases[factor] == reference]
-        for level, group in cases.groupby(factor):
-            rows.append({
-                "factor": factor,
-                "level": level,
-                **matched_effect(baseline, group, ["demand", "b", "regime"]),
-            })
-    return pd.DataFrame(rows)
-
-
-def plot_inputs(experiments, paths, results, directory):
-    test = experiments.query(
-        "experiment == 'paths' and demand == 878 and s == 30 and b == 0.4 and theta == 0 and regime == 'F1'"
-    ).set_index("path")
-    origin, target = test.loc["O"], test.loc["S"]
-    transfer = paths[
-        (paths.comparison == "O->S") & (paths.source_id == origin.scenario_id)
-        & (paths.destination_id == target.scenario_id)
-    ].iloc[0]
-    rows = [
-        dict(policy="O optimized in O", k_v=origin.k_v, k_f=origin.k_f, x_v=origin.x_v,
-             x_f=origin.x_f, J=origin.J, p_v=origin.p_v, access=origin.access,
-             mandatory_minutes=origin.mandatory_minutes),
-        dict(policy="O policy in S", k_v=origin.k_v, k_f=origin.k_f, x_v=transfer.transfer_x_v,
-             x_f=transfer.transfer_x_f, J=transfer.transfer_J, p_v=origin.p_v, access=transfer.transfer_access,
-             mandatory_minutes=transfer.transfer_mandatory_minutes),
-        dict(policy="S optimized in S", k_v=target.k_v, k_f=target.k_f, x_v=target.x_v,
-             x_f=target.x_f, J=target.J, p_v=target.p_v, access=target.access,
-             mandatory_minutes=target.mandatory_minutes),
-    ]
-    pd.DataFrame(rows).to_csv(directory / "figure2_case.csv", index=False)
-
-    curves = experiments[
-        experiments.experiment.isin(["followup_scan", "followup_refined"])
-        & (experiments.s == 15) & (experiments.theta == 0.5) & (experiments.regime == "F1")
-    ].sort_values(["demand", "b"]).drop_duplicates(["demand", "b"])
-    curves.assign(followup_load=curves.ell_v - curves.x_v).to_csv(
-        directory / "figure3_reference_curves.csv", index=False
-    )
-
-    witnesses = json.loads((results / "exact_checks.json").read_text(encoding="utf-8"))["scale_witness"]
-    rows = []
-    for label, delta2, point in (
-        ("Below", 0.245, witnesses["left"][0]),
-        ("Threshold: virtual", 0.25, witnesses["threshold_virtual"]),
-        ("Threshold: in-person", 0.25, witnesses["threshold_in_person"]),
-        ("Above", 0.255, witnesses["right"][0]),
-    ):
-        x_v, x_f = (value["decimal"] for value in point["x"])
-        ell_v, ell_f = (value["decimal"] for value in point["load"])
-        w_v, w_f = (value["decimal"] for value in point["W"])
-        rows.append(dict(policy=label, delta2=delta2, k_v=point["k"][0], k_f=point["k"][1],
-                         x_v=x_v, x_f=x_f, ell_v=ell_v, ell_f=ell_f, W_v=w_v, W_f=w_f,
-                         J=point["J"]["decimal"], p_v=point["p"][0]["decimal"], followup_load=ell_v-x_v))
-    pd.DataFrame(rows).to_csv(directory / "figure4_exact_witnesses.csv", index=False)
-    tied = pd.read_csv(results / "exact_design_tie_set.csv")
-    tied[tied.status.str.startswith("exact")].to_csv(directory / "figure4_threshold_optimal_staffing.csv", index=False)
-    effects = pd.read_csv(results / "patient_impacts.csv")
-    effects[effects.kind != "reference"].to_csv(directory / "figure5_patient_comparisons.csv", index=False)
-
-
-def des_tables(results, tables):
-    summaries, by_stage = [], []
-    for prefix in ("des", "des_extended"):
-        replications = pd.read_csv(results / f"{prefix}_replications.csv")
-        source = pd.read_csv(results / f"{prefix}_summary.csv")[["case", "metric", "analytic"]]
-        measures = ["W_v", "W_f", "D_E", "J", "U_v_probe", "U_f_probe", "U_difference_probe"]
-        means = summarize(replications, ["case"], measures)
-        means = means.merge(source, on=["case", "metric"], validate="one_to_one")
-        means["inside_95"] = means.analytic.between(means.lower_95, means.upper_95)
-        summaries.append(means.assign(run=prefix))
-
-        raw = pd.read_csv(results / f"{prefix}_stages_raw.csv")
-        expected = pd.read_csv(results / f"{prefix}_stage_summary.csv")
-        expected = expected[expected.metric == "W"][["case", "route", "stage", "metric", "pool_analytic"]]
-        intervals = summarize(raw, ["case", "route", "stage"], ["W"]).merge(
-            expected, on=["case", "route", "stage", "metric"], validate="one_to_one"
-        )
-        intervals["inside_95"] = intervals.pool_analytic.between(intervals.lower_95, intervals.upper_95)
-        by_stage.append(intervals.assign(run=prefix))
-
-    combined = pd.concat(summaries, ignore_index=True)
-    for table, metrics in (("F1", ["W_v", "W_f"]), ("F2", ["D_E", "J"]), ("F_utilities", measures[4:])):
-        subset = combined[combined.metric.isin(metrics)].copy()
-        subset["unit"] = np.where(subset.metric.isin(["W_v", "W_f", "D_E"]), "minutes", "normalized units")
-        for name in ("mean", "lower_95", "upper_95", "analytic"):
-            subset[name] = np.where(subset.unit == "minutes", 480 * subset[name], subset[name])
-        subset.to_csv(tables / f"table_{table}.csv", index=False)
-    stages = pd.concat(by_stage, ignore_index=True)
-    for name in ("mean", "lower_95", "upper_95", "pool_analytic"):
-        stages[name] *= 480
-    stages.to_csv(tables / "table_F_stages_minutes.csv", index=False)
-
-
-def build(results, output):
-    tables = output / "tables"
-    plots = output / "plot_data"
-    tables.mkdir(parents=True, exist_ok=True)
-    plots.mkdir(parents=True, exist_ok=True)
-
-    experiments = pd.read_csv(results / "experiments.csv")
-    reference = experiments[(experiments.experiment == "paths") & (experiments.path == "S")]
-    inputs = ["demand", "K", "nu_v", "nu_f", "required", "V", "T", "s", "cv", "cf", "penalty",
-              "a", "d", "b", "theta", "alpha", "regime", "price_lo_v", "price_hi_v", "price_lo_f", "price_hi_f"]
-    reference[inputs].sort_values(["regime", "demand", "s", "b", "theta"]).to_csv(
-        tables / "table_1_settings.csv", index=False
-    )
-
-    paths = pd.read_csv(results / "path_transfers.csv")
-    summary = loss_summary(paths, ["comparison", "regime"])
-    details = paths.groupby(["comparison", "regime"]).agg(
-        entry_changes=("entry_changed", "sum"),
-        allocation_changes=("staff_changed", "sum"),
-        access_loss_pp=("delta_access", lambda values: 100 * values.median()),
-    ).reset_index()
-    summary.merge(details, on=["comparison", "regime"]).to_csv(tables / "table_2.csv", index=False)
-
-    repricing = pd.read_csv(results / "repricing.csv")
-    repricing = repricing[
-        (repricing.experiment == "followup_scan") & ~np.isclose(repricing.b, repricing.reference_b_fixed)
-    ]
-    for label, group in (("3", ["regime", "theta"]), ("C4", ["demand", "regime"])):
-        summary = loss_summary(repricing, group, estimate="candidate_loss", threshold=0.1)
-        within = repricing.assign(within=repricing.loss_upper <= 0.1).groupby(group).within.sum().reset_index()
-        summary.merge(within, on=group).to_csv(tables / f"table_{label}.csv", index=False)
-
-    examples = experiments[
-        experiments.experiment.isin(["exact_small_role", "exact_small_gain"]) & (experiments.path == "S")
-    ].copy()
-    examples["s_minus_T"] = examples.s - examples["T"]
-    examples[["experiment", "K", "demand", "required", "a", "b", "d", "V", "s_minus_T",
-              "cv", "cf", "alpha", "penalty", "theta", "cap_v", "cap_f"]].to_csv(
-        tables / "table_B1.csv", index=False
-    )
-
-    loss_summary(paths, ["regime", "theta", "comparison"]).to_csv(tables / "table_C1.csv", index=False)
-    grid = experiments[experiments.experiment == "independent_ab"].copy()
-    grid["efficient_virtual_exclusive_in_person"] = (
-        (grid.clinician_time_difference_minutes < 0) & (grid.entry == "in-person")
-    )
-    counts = grid.groupby(["regime", "theta", "entry"]).size().unstack(fill_value=0).reset_index()
-    efficiency = grid.groupby(["regime", "theta"]).efficient_virtual_exclusive_in_person.sum().reset_index()
-    counts.merge(efficiency, on=["regime", "theta"]).to_csv(tables / "table_C2.csv", index=False)
-
-    comparisons = []
-    for before, after in (("F0", "F1"), ("F1", "F2"), ("F0", "F2")):
-        comparisons.append(dict(comparison=f"{before}->{after}", **matched_effect(
-            reference[reference.regime == before], reference[reference.regime == after],
-            ["demand", "s", "b", "theta"],
-        )))
-    pd.DataFrame(comparisons).to_csv(tables / "table_C3.csv", index=False)
-    sensitivity(experiments, {"alpha": 1.0, "nu_v": 54.0}).to_csv(tables / "table_C5.csv", index=False)
-    sensitivity(experiments, {"required": 30.0, "d": 0.25}).to_csv(tables / "table_D2.csv", index=False)
-
-    accounts = pd.read_csv(results / "mandatory_accounts_transfers.csv")
-    combined = pd.concat([accounts, accounts.assign(regime="All")], ignore_index=True)
-    loss_summary(combined, ["comparison", "regime"]).to_csv(tables / "table_D1.csv", index=False)
-    attendance = pd.read_csv(results / "elasticity_transfers.csv")
-    range_ = attendance.groupby("elasticity").E.agg(E_min="min", E_max="max").reset_index()
-    loss_summary(attendance, ["elasticity"]).merge(range_, on="elasticity").to_csv(tables / "table_D3.csv", index=False)
-
-    recurrence = pd.read_csv(results / "recurrent_transfers.csv").query("comparison == 'recurrent'")
-    allocation = recurrence.groupby("gamma").staff_changed.sum().rename("allocation_changes").reset_index()
-    loss_summary(recurrence, ["gamma"]).merge(allocation, on="gamma").to_csv(tables / "table_E1.csv", index=False)
-
-    des_tables(results, tables)
-    columns = ["kv", "baseline_virtual_share", "observed_virtual_share", "baseline_DE", "observed_DE",
-               "delta_DE_min", "delta_DE_min_lo", "delta_DE_min_hi"]
-    pd.read_csv(results / "state_observing" / "paired_summary.csv")[columns].to_csv(
-        tables / "table_G1.csv", index=False
-    )
-    plot_inputs(experiments, paths, results, plots)
-
-
-if __name__ == "__main__":
-    parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--results-dir", type=Path, required=True)
-    parser.add_argument("--output-dir", type=Path, required=True)
-    args = parser.parse_args()
-    build(args.results_dir, args.output_dir)
+from fractions import Fraction as F
+out=Path('../exhibits')
+def read(k):return pd.read_csv('data/'+k+'.csv')
+def put(n,d,length=None):
+    if length is not None:assert len(d)==length,(n,len(d),length)
+    f=out/('plot_data' if n.startswith('figure') else 'tables')/(n+'.csv')
+    f.parent.mkdir(parents=True,exist_ok=True)
+    d.to_csv(f,index=False,encoding='utf-8-sig')
+def table(n,d,length=None):put('table_'+n,d,length)
+def fig(n,d,length=None):put('figure_'+n,d,length)
+b=read('base').query("group=='base_new'").copy()
+ex=read('extra')
+def cols(d,fields):return d[fields.split()].copy()
+table('1',cols(b,'case season regime lam lamE K nu_v nu_f av d1 d2 af de ae V T cv cf r price'),6)
+b=pd.concat([b,ex[ex.case=='tie-14'].assign(season='steady',regime='F1')]).sort_values(['season','regime','kv'])
+table('2',cols(b,'case season regime kv kf pv pf xv xE X objective all_sojourn_min mandatory_sojourn_min lower upper'),7)
+grad=read('gradient')
+rows=[]
+for a,d in grad.groupby('d1'):
+    u=d.set_index('mode')
+    rows.append(dict(d1=a,d2=u.d2.iloc[0],kv=u.loc['predict','kv'],predicted_X=u.loc['predict','X'],retain_X=u.loc['retain','X'],**{i+'_J':u.loc[i,'objective'] for i in ('retain','reprice','joint')}))
+table('3',pd.DataFrame(rows),6)
+t4=read('four_decisions');t4.insert(1,'regime',['F1','F1','F2','F2']);table('4',t4,4)
+table('C1',read('access_transfer'),14)
+table('C2',grad[grad.d1.between(.20,.35)&(grad['mode']!='predict')],12)
+diag=read('diagnostics')
+table('C3',cols(diag[diag.case.str.startswith('P-')],'case lamE kv pv pf S xE resid_v resid_f G_S G_E optimized objective lower upper'),12)
+d1=diag[diag.case.str.match('[OZR]-F[012]-F')].copy()
+d1['regime']=d1.case.str.split('-').str[1];d1['d2']=d1.case.str.startswith('R').astype(float)*.10;d1['de']=(~d1.case.str.startswith('O')).astype(float)*.05
+table('D1',cols(d1.sort_values(['d2','de','regime']),'case d2 de regime kv objective lower upper'),9)
+grid=read('grid_refined')
+paired=read('matched')
+a=paired.query("season=='steady' & total=='up' & x_E=='down'")
+d=grid[grid.case.isin(list(a.A)+list(a.B))]
+table('D2',cols(d,'case d1 d2 regime kv total_lo total_hi x_E_lo x_E_hi'),6)
+line=read('line_040')
+table('D3',line[line.d2.isin([.263,.264,.284,.285,.367,.368])],6)
+d4_cols='case regime d1 d2 kv pv pf X xE objective lower upper'
+d4=cols(read('staffing_neighbors'),d4_cols)
+nf2=cols(grid[grid.case=='narrow-F2'],d4_cols)
+assert len(nf2)==1
+idx=d4.index[d4.case=='cross-500-400-F2-11']
+assert len(idx)==1
+for col in d4.columns:
+    d4.loc[idx,col]=nf2[col].iloc[0]
+table('D4',d4,8)
+price=cols(ex[ex.case.str.startswith('price-')],'case de ae d1 d2 kv pv pf xv xf S xE X load_v load_f')
+table('D5',price,4)
+r=read('r').query('lam==572 & d1==.4 & d2==.35')
+table('D6',cols(r[r.r.isin([12,16,40])],'case regime r kv pv pf X xE revenue objective'),6)
+delays=pd.read_csv('sim/class_delay_ci.csv')
+table('E1',delays[delays.run=='partial'],8)
+u=pd.read_csv('sim/utility_ci.csv')
+table('E2',u[(u.run=='des')&u.case.str.startswith('base-new-')],24)
+q=pd.read_csv('queue/results/paired.csv')
+# Both panels of Table F.1 use the same four policies. The second
+# panel reports current minus mean entry and objective, with paired CIs.
+metrics = ['virtual_pct','D','DE','X','J']
+f1 = q[q.metric.isin(metrics)].copy()
+assert set(f1['case']) == {'S13','S14','S02','O02'}
+assert not f1.duplicated(['case','metric']).any()
+table('F1',f1,20)
+s=cols(read('one_factor'),'case season regime d1 d2 kv xv X xE')
+fig('2',s.query("season=='steady' & regime!='F0'"),42)
+fig('D1',s,126)
+g=price.set_index('case')
+fig('3',pd.DataFrame([dict(case=t,**{'delta_'+v:g.loc['price-'+t+'-55',v]-g.loc['price-'+t+'-60',v] for v in ['S','xE','X']}) for t in 'AB']),2)
+fig('4',cols(r[(r.r%4==0)|r.r.isin([13.77,13.78])],'case regime r kv pv pf X xE'),24)
+sw=pd.concat([read('local'),read('fine')])
+fig('D2',cols(sw[sw.case.str.match(r'(switch-|narrow-)[0-9]')].sort_values('d2'),'case regime d1 d2 kv pf X xv'),32)
+fig('D3',paired,242)
+with open('data/staff_bounds.csv','w',newline='') as f:
+    w=csv.writer(f);w.writerow(['stage','case','kv','kf','lower','upper','contender','certificate'])
+    for p in sorted(Path('certificates').glob('*/*.json.gz')):
+        with gzip.open(p) as z:b=json.load(z)
+        for item in b['allocations']:
+            w.writerow([p.parent.name,b['case'],*item['k'],float(F(item['lower'])),float(F(item['upper'])),int(item['k'] in b['contending_allocations']),p.as_posix()])
+print('16 table datasets and 6 figure datasets ready.')

@@ -1,0 +1,50 @@
+[
+  {
+    "case": "S13",
+    "replications": 100,
+    "arrivals": 75259147,
+    "A_E_total": 3749979,
+    "C_E_total": 3749979,
+    "C_min_E_count": 36817,
+    "A_rejections": 0,
+    "C_rejections": 0,
+    "max_C_v": 169,
+    "max_C_f": 29
+  },
+  {
+    "case": "S14",
+    "replications": 100,
+    "arrivals": 75259147,
+    "A_E_total": 3749979,
+    "C_E_total": 3749979,
+    "C_min_E_count": 36817,
+    "A_rejections": 0,
+    "C_rejections": 0,
+    "max_C_v": 142,
+    "max_C_f": 48
+  },
+  {
+    "case": "S02",
+    "replications": 100,
+    "arrivals": 75259147,
+    "A_E_total": 3749979,
+    "C_E_total": 3747123,
+    "C_min_E_count": 36757,
+    "A_rejections": 0,
+    "C_rejections": 2856,
+    "max_C_v": 83,
+    "max_C_f": 73
+  },
+  {
+    "case": "O02",
+    "replications": 100,
+    "arrivals": 113508553,
+    "A_E_total": 0,
+    "C_E_total": 1231,
+    "C_min_E_count": 3,
+    "A_rejections": 24803442,
+    "C_rejections": 23052570,
+    "max_C_v": 242,
+    "max_C_f": 68
+  }
+]
