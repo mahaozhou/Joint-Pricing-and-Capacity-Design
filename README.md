@@ -1,4 +1,4 @@
-# Joint Pricing and Clinician Allocation in Integrated Outpatient Care with Recurrent Care Pathways
+# Joint Pricing and Clinician Allocation in Integrated Outpatient Systems with Recurrent Care Pathways
 
 **Authors:** Haozhou Ma, Ran Liu, and Yu Shi
 
