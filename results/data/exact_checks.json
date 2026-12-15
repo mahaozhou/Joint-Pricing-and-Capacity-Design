@@ -52,5 +52,33 @@
       "X": "11/16",
       "xE": "7/16"
     }
-  ]
+  ],
+  "C.1": {
+    "ab_over_z": "289/233",
+    "zero_wait_Lf": 158.575743,
+    "one_ref_opt_kv": 12,
+    "recurrent_opt_kv": 11,
+    "one_ref_kv11_X": 556.79664,
+    "one_ref_kv11_lv": 588.993151,
+    "recurrent_fixed_flow_lv": 730.553737,
+    "recurrent_kv11_X": 391.676136,
+    "recurrent_kv11_lv": 534.463031,
+    "dJ_one_ref_11_to_12": 352.768496,
+    "dJ_recurrent_11_to_12": -1547.75894,
+    "wait_cost_delta_v": -1.177374,
+    "wait_cost_delta_f": 1.94951,
+    "dX_recurrent_11_to_12": -11.154588
+  },
+  "C.3": {
+    "root_s": 87.183606,
+    "lv": 104.333654,
+    "lf": 621.470305,
+    "Lv": 121.434131,
+    "LE": 139.649251,
+    "J_mixed": 55977.643663,
+    "ub_Bf": "27592/333",
+    "ub_Bv": "23600/289",
+    "ub_single_channel": "1297398/25",
+    "lv_diff_vs_d2_0128": 1.980281
+  }
 }
