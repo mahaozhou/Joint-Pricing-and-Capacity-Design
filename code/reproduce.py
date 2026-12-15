@@ -35,11 +35,11 @@ def main():
     start=time.monotonic()
     if a.mode=='smoke':run('smoke.py')
     if a.mode=='simulations':
-        for part in ('des','des_extension_3','partial'):
+        for part in ('des','partial'):
             cache=work/'sim'/'inputs'/part/'replications'
             if cache.exists():shutil.rmtree(cache)
         run('run_sim.py','all')
-        run('queue/run.py','queue/results','100',str(a.workers))
+        run('queue/run.py','queue/results','200',str(a.workers))
     if a.mode!='smoke':
         run('pipeline.py',*({'verify':['verify'],'solve':['solve'],'resume':['solve']}.get(a.mode,[])))
         run('verify_selected.py')

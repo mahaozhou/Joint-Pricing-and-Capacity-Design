@@ -13,8 +13,8 @@ def write(file,records):
         w=csv.DictWriter(f,fieldnames=list(records[0]));w.writeheader();w.writerows(records)
 def stat(x):
     if not x:return (None,)*4
-    if len(x)!=100:raise ValueError('This CI is for 100 pairs with complete outcomes')
-    m=st.mean(x);se=st.stdev(x)/10;h=1.9842169515086827*se # t .975, df=99
+    if len(x)!=200:raise ValueError('This CI is for 200 pairs with complete outcomes')
+    m=st.mean(x);se=st.stdev(x)/math.sqrt(200);h=1.971956544249395*se # t .975, df=199
     return m,se,m-h,m+h
 def asarr(rr,k):
     return [float(b[k]) if b[k] else None for b in rr]

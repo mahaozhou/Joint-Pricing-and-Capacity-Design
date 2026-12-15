@@ -15,11 +15,11 @@
     "workers": 4,
     "python": "3.11.4",
     "system": "Windows",
-    "seconds": 36.625,
+    "seconds": 53.438,
     "steps": {
-      "pipeline.py": 32.468,
-      "verify_selected.py": 0.063,
-      "build_exhibits.py": 4.047
+      "pipeline.py": 45.797,
+      "verify_selected.py": 0.11,
+      "build_exhibits.py": 7.484
     }
   },
   "smoke": {
@@ -27,9 +27,9 @@
     "workers": 4,
     "python": "3.11.4",
     "system": "Windows",
-    "seconds": 22.516,
+    "seconds": 34.578,
     "steps": {
-      "smoke.py": 22.469
+      "smoke.py": 34.5
     }
   },
   "certificate_replay": {
@@ -49,26 +49,30 @@
   },
   "independent_simulation_rerun": {
     "mode": "simulations",
-    "workers": 4,
+    "workers": 10,
     "python": "3.11.4",
     "system": "Windows",
     "cpp_compiler": "Visual Studio 2022 Community MSVC 14.36.32532 (cl.exe)",
-    "seconds_total": 118.281,
-    "steps": {
-      "run_sim.py all": 36.031,
-      "queue/run.py queue/results 100 4": 37.203,
-      "pipeline.py": 38.219,
-      "verify_selected.py": 0.125,
-      "build_exhibits.py": 6.578
+    "warmup_days": 2500,
+    "observation_days": 20000,
+    "replications_per_policy": 200,
+    "steps_seconds": {
+      "des_2200_replications_approx": 2970.0,
+      "queue_800_pairs": 1283.97,
+      "exhibits_rebuild": 53.438
     },
-    "prescribed_flow_replications": 360,
-    "paired_replications": 400,
-    "archived_outputs_overwritten": false,
+    "prescribed_flow_replications": 2200,
+    "paired_replications": 800,
     "comparison": {
-      "cumulative_time_ci_hits": "54/54",
-      "utility_ci_hits": "48/48",
-      "overall_des_ci_hits": "309/327",
-      "max_mean_diff_vs_archive": 0.0
+      "cumulative_time_pointwise_ci_hits": "42/48",
+      "cumulative_time_bonferroni_ci_hits": "48/48",
+      "utility_pointwise_ci_hits": "40/44",
+      "utility_bonferroni_ci_hits": "44/44",
+      "table_E1_E2_pointwise_ci_hits": "32/32",
+      "overall_des_pointwise_ci_hits": "278/296",
+      "overall_des_bonferroni_ci_hits": "296/296",
+      "queue_baseline_pointwise_ci_hits": "35/35",
+      "max_relative_error_des": 0.007922
     }
   },
   "independent_optimization_rerun_from_zero": {

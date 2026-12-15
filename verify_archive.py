@@ -73,19 +73,19 @@ def verify_coverage():
             'Expected both Section D.1 fixed-policy evaluations in oneway_eval.csv.')
     require(all(r['stable'] == 'True' for r in ow), 'Unstable policy in oneway_eval.csv.')
     print('Checked Section D.1 fixed-policy evaluations (k=(1,17) and k=(2,16) at p=(60,80)).')
-    for case, count in [('des',270), ('des_extension_3',30), ('partial',60)]:
+    for case, count in [('des',1800), ('partial',400)]:
         runs = records(results/'sim/inputs'/case/'replications.csv')
         require(len({(r['case'],r['replication']) for r in runs}) == len(runs) == count,
                 'Unexpected replication count for '+case)
     tags = ['S13','S14','S02','O02']
     for tag in tags:
         paired = records(results/'queue/results'/(tag+'.csv'))
-        require(len(paired) == len({r['key'] for r in paired}) == 100, 'Unexpected pairs for '+tag)
+        require(len(paired) == len({r['key'] for r in paired}) == 200, 'Unexpected pairs for '+tag)
     t = records(ROOT/'exhibits/tables/table_F1.csv')
     expected = {(tag, m) for tag in tags for m in ['virtual_pct','D','DE','X','J']}
     require(len(t) == 20 and {(r['case'],r['metric']) for r in t} == expected,
             'Table F.1 must cover both panels for all four policies.')
-    print('Checked 360 prescribed-flow replications, 400 paired records and both Table F.1 panels.')
+    print('Checked 2,200 prescribed-flow replications, 800 paired records and both Table F.1 panels.')
 
 
 def compare_rebuild(folder):

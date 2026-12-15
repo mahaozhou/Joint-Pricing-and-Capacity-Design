@@ -20,7 +20,7 @@ def work(arg):
     rows=list(csv.reader(got.stdout.splitlines()))
     assert len(rows)==len(indices) and all(len(x)==len(HEAD) for x in rows)
     return policy['tag'],rows
-def run(dest,n=100,workers=7):
+def run(dest,n=200,workers=7):
     dest.mkdir(parents=True,exist_ok=True)
     exe=dest/'queue_pair.exe'
     compile_cpp(D/'queue_pair.cpp',exe)
@@ -38,4 +38,4 @@ def run(dest,n=100,workers=7):
             w=csv.writer(f);w.writerow(HEAD);w.writerows(records)
     exe.unlink()
 if __name__=='__main__':
-    run(Path(sys.argv[1]) if len(sys.argv)>1 else D/'rerun',int(sys.argv[2]) if len(sys.argv)>2 else 100,int(sys.argv[3]) if len(sys.argv)>3 else 7)
+    run(Path(sys.argv[1]) if len(sys.argv)>1 else D/'rerun',int(sys.argv[2]) if len(sys.argv)>2 else 200,int(sys.argv[3]) if len(sys.argv)>3 else 7)

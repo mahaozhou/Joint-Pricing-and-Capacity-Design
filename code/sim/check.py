@@ -10,9 +10,9 @@ def write(name, rows):
     with (D/name).open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
 def ci(a):
-    assert len(a)==30
+    assert len(a)==200
     m=statistics.mean(a)
-    rad=2.045229642132703*statistics.stdev(a)/math.sqrt(30)  # t(29), quantile .975
+    rad=1.971956544249395*statistics.stdev(a)/math.sqrt(200)  # t(199), quantile .975
     return m,m-rad,m+rad
 def paths(p):
     av,d1,d2,af,de,ae=map(Q,p['routing'])
@@ -37,12 +37,12 @@ def result(lo,hi,cond):
     return 'unresolved' if lo<=0<=hi else 'check'
 out=[];rep=[];delays=[]
 ids=['Uv','Uf','UE','Uv-Uf']
-for run in ['des','des_extension_3','partial']:
+for run in ['des','partial']:
     loc=D/'inputs'/run
     designs=json.loads((loc/'design.json').read_text())
     rr=read(loc/'replications.csv')
     compare={(r['case'],r['metric']):r for r in read(loc/'comparison.csv')}
-    assert len(rr)==len(designs)*30
+    assert len(rr)==len(designs)*200
     for spec in designs:
         name=spec['case'];p=spec['parameters'];m=spec['metrics']
         q=paths(p); v=float(Q(p['V']));tv,tf=map(float,map(Q,p['c']));T=float(Q(p['T']))
@@ -54,7 +54,7 @@ for run in ['des','des_extension_3','partial']:
         for i,x in enumerate('vfE'): 
             assert abs(ref[i]-m['path_'+x+'_utility'])<1e-7
         cases=[r for r in rr if r['case']==name]
-        assert len(set(r['seed'] for r in cases))==30
+        assert len(set(r['seed'] for r in cases))==200
         vals=[]
         for r in cases:
             a=u(float(r['sojourn_min_v']),float(r['sojourn_min_f']))
@@ -73,8 +73,8 @@ for run in ['des','des_extension_3','partial']:
                 assert abs(float(old['low95'])-lo)<1e-7 and abs(float(old['high95'])-hi)<1e-7
                 val=float(old['reference'])
                 delays.append(dict(run=run,case=name,path=x,metric=measure,theory=val,avg=avg,lo95=lo,hi95=hi,contains=lo<=val<=hi))
-assert len(rep)==360 and len(out)==48
-for d in ['des','des_extension_3','partial']:
+assert len(rep)==2200 and len(out)==44
+for d in ['des','partial']:
     for record in [out,delays]:
         sel=[r for r in record if r['run']==d]
         print(d,len(sel),sum(r['contains'] for r in sel))

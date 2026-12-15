@@ -56,7 +56,7 @@ def make(data):
                 assert max(abs(y-m['path_'+i+'_utility']) for i,y in zip('vfE',U))<1e-7
             J=sum(a*b for a,b in zip(fee,flow))-r*(sum(demand)-sum(flow))
             assert abs(J-m['objective'])<1e-6
-            out.append(dict(tag=tag,origin=s['case'],warm=550,days=1250,pairs=100,seed_group=1 if tag.startswith('S') else 2,
+            out.append(dict(tag=tag,origin=s['case'],warm=2500,days=20000,pairs=200,seed_group=1 if tag.startswith('S') else 2,
                      demand=demand,nu=nu,c=c,price=price,k=K,V=v0,T=T,r=r,routing=[float(z) for z in [av,d1,d2,af,de,ae]],Q=Q,
                      flow=flow,load=loads,mean_days=W,U=U,fee=fee,J=J,times=soj))
     assert [x['tag'] for x in out]==['S13','S14','S02','O02']
