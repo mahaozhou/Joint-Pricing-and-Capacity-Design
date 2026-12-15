@@ -257,8 +257,8 @@
           ]
         ]
       },
-      "warmup": 550,
-      "days": 1250
+      "warmup": 2500,
+      "days": 20000
     },
     {
       "case": "base-new-steady-F2",
@@ -509,8 +509,8 @@
           ]
         ]
       },
-      "warmup": 70,
-      "days": 450
+      "warmup": 2500,
+      "days": 20000
     },
     {
       "case": "base-new-surge-F2",
@@ -761,8 +761,8 @@
           ]
         ]
       },
-      "warmup": 550,
-      "days": 1250
+      "warmup": 2500,
+      "days": 20000
     }
   ],
   "ties": [

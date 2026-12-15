@@ -72,7 +72,8 @@
       "overall_des_pointwise_ci_hits": "278/296",
       "overall_des_bonferroni_ci_hits": "296/296",
       "queue_baseline_pointwise_ci_hits": "35/35",
-      "max_relative_error_des": 0.007922
+      "max_relative_error_des": 0.0111019701,
+      "max_relative_error_des_pointwise_misses": 0.0079223113
     }
   },
   "independent_optimization_rerun_from_zero": {

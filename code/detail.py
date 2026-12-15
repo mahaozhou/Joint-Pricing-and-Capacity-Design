@@ -32,6 +32,13 @@ def check():
   se=(a.hi95-a.lo95)/(2*1.971956544249395)
   assert ((a.avg-a.theory).abs()<=crit*se+1e-9).all()
   print(f,len(a),int(a.contains.sum()),'pointwise,',len(a),'Bonferroni')
+ ops=pd.concat([pd.read_csv('sim/inputs/'+d+'/comparison.csv') for d in ('des','partial')],ignore_index=True)
+ assert len(ops)==296 and int(ops.contains_reference.sum())==278
+ assert ((ops['mean']-ops.reference).abs()<=3.834285512178061*ops.se+1e-9).all()
+ max_all=float(ops.relative_error.max())
+ max_miss=float(ops.loc[~ops.contains_reference,'relative_error'].max())
+ assert abs(max_all-0.0111019701)<1e-6 and abs(max_miss-0.0079223113)<1e-6
+ print(f'operational_ci {len(ops)} {int(ops.contains_reference.sum())} pointwise, {len(ops)} Bonferroni, max_rel_all={max_all:.6%}, max_rel_miss={max_miss:.6%}')
  q=pd.read_csv('data/matched.csv');assert len(q)==242 and min(q.dJ_lb)>0
  assert set(q[(q.total=='up')&(q.x_E=='down')].groupby('season').size())=={3}
 if __name__=='__main__':check()
