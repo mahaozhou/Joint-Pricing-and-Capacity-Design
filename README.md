@@ -1,4 +1,4 @@
-# Joint Pricing and Clinician Allocation in Integrated Outpatient Systems with Recurrent Care Pathways
+# Joint Pricing and Physician Allocation in Integrated Outpatient Systems with Recurrent Care Pathways
 
 This repository contains the code and computational materials used to reproduce the numerical results of the paper submitted to *IISE Transactions*.
 

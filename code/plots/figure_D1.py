@@ -14,7 +14,7 @@ def draw(data, out):
             draw_series(ax, grid, season, j, ['F2', 'F0', 'F1'], 'kv', handles)
             label_panel(ax, i, j, ['Stable period', 'Outbreak period'][i])
             if not j:
-                ax.set_ylabel('Virtual clinicians')
+                ax.set_ylabel('Virtual physicians')
             ax.set(ylim=(0, 18), yticks=[0, 4, 8, 12, 16])
     bottom(fig, [handles[r] for r in sorted(handles)], y=0.005)
     save(fig, out, 'staffing')

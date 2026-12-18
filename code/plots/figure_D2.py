@@ -1,4 +1,4 @@
-"""Figure D.2. Clinician allocation, in-person fees and participation under F2."""
+"""Figure D.2. Physician allocation, in-person fees and participation under F2."""
 import pandas as pd
 from _common import bottom, deep, ink, mid, paths, plt, read, save
 
@@ -10,7 +10,7 @@ def draw(data, out):
     ]).sort_values('d2')
     fig, axes = plt.subplots(1, 3, figsize=(8.25, 2.70))
     fig.subplots_adjust(wspace=.30, left=.055, right=.985, top=.86, bottom=.265)
-    titles = ['(a) Virtual clinicians', '(b) In-person fee', '(c) Entrants per day']
+    titles = ['(a) Virtual physicians', '(b) In-person fee', '(c) Entrants per day']
     for ax, metric, title in zip(axes, ['kv', 'pf', 'X'], titles):
         ax.set_title(title, fontsize=11.8)
         for (n, group), color, marker, style in zip(points.groupby('kv'), [deep, mid, ink],

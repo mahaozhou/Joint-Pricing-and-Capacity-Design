@@ -26,7 +26,7 @@ def draw(data, out):
     fig.subplots_adjust(left=.10, right=.985, wspace=.22, hspace=.48, bottom=.17, top=.93)
     handles = {}
     for j in range(2):
-        for i, label in enumerate(['Virtual clinicians', 'Virtual entrants per day']):
+        for i, label in enumerate(['Virtual physicians', 'Virtual entrants per day']):
             ax = axes[i, j]
             thresholds(ax, i, j)
             draw_series(ax, grid, 'steady', j, ['F2', 'F1'], ['kv', 'xv'][i], handles)
